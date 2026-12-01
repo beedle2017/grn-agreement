@@ -220,4 +220,4 @@ __marimo__/
 .streamlit/secrets.toml
 
 methods/celloracle/data/
-methods/scode/data/
+methods/scode/data/methods/celloracle/paul2015_mouse.h5ad
