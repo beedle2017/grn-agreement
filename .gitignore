@@ -221,3 +221,7 @@ __marimo__/
 
 methods/celloracle/data/
 methods/scode/data/methods/celloracle/paul2015_mouse.h5ad
+
+*.png
+*.h5ad
+*.DS_Store
