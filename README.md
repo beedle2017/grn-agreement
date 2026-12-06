@@ -40,7 +40,22 @@ eval/
 outputs/        {species}_{celloracle,scode}_grn.csv: inferred GRNs read by the eval notebook
 ```
 
-To reproduce the results, run the method notebooks for each species to write the GRNs to `outputs/`, then run the eval notebook. Set `SPECIES = "mouse"` or `"human"` in its configuration cell.
+To reproduce the results:
+
+1. **Install dependencies** (tested with Python 3.10 / `celloracle_env`):
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Generate the inferred GRNs (`outputs/`):** Run `methods/scode/mouse.ipynb`, `methods/scode/human.ipynb`, `methods/celloracle/mouse.ipynb`, and `methods/celloracle/human.ipynb`. Each notebook automatically downloads the required scRNA-seq datasets (`load_Paul2015_data()`, `scv.datasets.bonemarrow()`) and CellOracle base GRNs, and writes `{species}_{celloracle,scode}_grn.csv` to `outputs/`.
+3. **TRRUST v2 validation data (`eval/cache/`):** Section 10 of `eval/compare_celloracle_scode.ipynb` automatically downloads the TRRUST v2 reference tables into `eval/cache/`. If your network or SSL setup blocks Python's download, fetch them manually:
+   ```bash
+   mkdir -p eval/cache
+   curl -sSL https://www.grnpedia.org/trrust/data/trrust_rawdata.mouse.tsv -o eval/cache/trrust_rawdata.mouse.tsv
+   curl -sSL https://www.grnpedia.org/trrust/data/trrust_rawdata.human.tsv -o eval/cache/trrust_rawdata.human.tsv
+   ```
+4. **Run the evaluation:** Open `eval/compare_celloracle_scode.ipynb`, set `SPECIES = "mouse"` or `"human"` in the configuration cell, and run all cells.
+
+*(Downloaded scRNA-seq/base-GRN data and `eval/cache/` TSVs are gitignored; precomputed GRN CSVs are kept in `outputs/`.)*
 
 ## References
 

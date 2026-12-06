@@ -1,0 +1,11 @@
+celloracle==0.20.0
+scanpy
+scvelo
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+matplotlib-inline>=0.1.7
+networkx
+ipykernel
